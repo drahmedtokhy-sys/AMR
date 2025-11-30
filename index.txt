@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antimicrobial Resistance (AMR) Lecture for Pharmacists</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for larger font sizes and professional look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem; /* Base body font size (20px) */
+            line-height: 1.8;
+            color: #333;
+            background-color: #f8f8f8;
+        }
+        h1, h2, h3 {
+            color: #1e3a8a; /* Deep Blue */
+            font-weight: 700;
+        }
+        h2 { font-size: 2.25rem; } /* ~36px */
+        h3 { font-size: 1.875rem; } /* ~30px */
+        p, li { font-size: 1.25rem; } /* 20px */
+        .professional-card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #3b82f6; /* Blue accent */
+        }
+        .text-accent { color: #1e3a8a; } /* Deep Blue for emphasis */
+        .tooltip-container { position: relative; display: inline-block; }
+        .tooltip-text {
+            visibility: hidden;
+            width: 250px;
+            background-color: #1e3a8a;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px 15px;
+            position: absolute;
+            z-index: 10;
+            bottom: 125%; /* Position the tooltip above the text */
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+        .tooltip-container:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        .section-note {
+            background-color: #e0f2fe; /* light blue */
+            border-left: 4px solid #3b82f6;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar/Sidebar for Navigation -->
+    <nav class="fixed top-0 left-0 w-full bg-white shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-3xl font-extrabold text-accent tracking-tight">AMR Lecture</span>
+                </div>
+                <div class="flex items-center md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+                    </button>
+                </div>
+                <div class="hidden md:flex md:space-x-8 items-center">
+                    <a href="#hero" class="text-xl font-medium text-gray-500 hover:text-accent transition duration-150">Home</a>
+                    <a href="#objectives" class="text-xl font-medium text-gray-500 hover:text-accent transition duration-150">Objectives</a>
+                    <a href="#mechanisms" class="text-xl font-medium text-gray-500 hover:text-accent transition duration-150">Mechanisms</a>
+                    <a href="#stewardship" class="text-xl font-medium text-gray-500 hover:text-accent transition duration-150">AMS</a>
+                    <a href="#case-studies" class="text-xl font-medium text-gray-500 hover:text-accent transition duration-150">Cases</a>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#hero" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Home</a>
+                <a href="#objectives" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Objectives</a>
+                <a href="#mechanisms" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Mechanisms</a>
+                <a href="#stewardship" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">AMS</a>
+                <a href="#case-studies" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Cases</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. Hero Section -->
+        <section id="hero" class="relative py-24 md:py-32 rounded-xl overflow-hidden mb-12 shadow-2xl" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);">
+            <!-- Medical pattern placeholder background -->
+            <div class="absolute inset-0 opacity-10" style="background-image: url('https://placehold.co/1200x500/ffffff/000000?text=Medical+Infographic+Pattern'); background-size: cover;"></div>
+
+            <div class="relative max-w-4xl mx-auto text-center px-4">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-4 leading-tight">
+                    Antimicrobial Resistance (AMR)
+                </h1>
+                <p class="text-2xl md:text-3xl font-light text-blue-100 mb-8">
+                    Comprehensive Clinical & Pharmacological Lecture for Pharmacists
+                </p>
+                <div class="p-4 bg-white/20 rounded-xl inline-block">
+                    <span class="text-xl font-semibold text-white">Presented by: Dr. Ahmed Tokhy, PharmD</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Container for all lecture content -->
+        <div class="space-y-16 pb-20">
+
+            <!-- 2. Learning Objectives -->
+            <section id="objectives" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">2. Learning Objectives</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> Start the lecture by clearly outlining the key takeaways the audience should master by the end of the session.</p>
+                </div>
+                <ul class="space-y-4 list-disc list-inside text-gray-700">
+                    <li><span class="font-semibold text-accent">Define</span> the global burden of AMR and differentiate antibiotic from antimicrobial resistance.</li>
+                    <li><span class="font-semibold text-accent">Identify</span> the primary microbiological and human factors driving AMR.</li>
+                    <li><span class="font-semibold text-accent">Describe</span> the five core mechanisms of bacterial resistance to common antimicrobial classes.</li>
+                    <li><span class="font-semibold text-accent">Interpret</span> MIC, breakpoints, and apply PK/PD principles for optimal dosing.</li>
+                    <li><span class="font-semibold text-accent">Implement</span> key elements of Antimicrobial Stewardship (AMS) in clinical practice.</li>
+                    <li><span class="font-semibold text-accent">Analyze</span> clinical case scenarios to select appropriate empirical and definitive therapy.</li>
+                </ul>
+            </section>
+
+            <!-- 3. Introduction to AMR -->
+            <section id="introduction" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">3. Introduction to AMR</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> Establish the difference between 'antibiotic' (targets bacteria) and 'antimicrobial' (targets bacteria, fungi, viruses, parasites) resistance.</p>
+                </div>
+                <h3 class="mt-4 mb-2">Definition & Scope</h3>
+                <p>Antimicrobial Resistance (AMR) occurs when microorganisms (such as bacteria, fungi, viruses, and parasites) evolve, rendering antimicrobial drugs (antibiotics, antifungals, antivirals, antimalarials) ineffective. This makes infections harder to treat, increasing the risk of disease spread, severe illness, and death.</p>
+
+                <h3 class="mt-8 mb-2">Antibiotic vs. Antimicrobial Resistance</h3>
+                <ul class="space-y-3 list-disc list-inside pl-6 text-gray-700">
+                    <li><span class="font-semibold text-accent">Antibiotic Resistance:</span> Specifically refers to resistance by **bacteria** against antibiotics.</li>
+                    <li><span class="font-semibold text-accent">Antimicrobial Resistance (AMR):</span> The umbrella term covering resistance in **all** microbes (bacteria, fungi, viruses, and parasites) against their respective drugs.</li>
+                </ul>
+            </section>
+
+            <!-- 4. Global Epidemiology & Statistics -->
+            <section id="epidemiology" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">4. Global Epidemiology & Statistics</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> Use shocking statistics (e.g., Lancet data) to highlight the urgency. AMR is a leading cause of death globally.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8 mt-6">
+                    <div>
+                        <h3 class="mt-0 mb-2">The Human Cost (WHO/CDC)</h3>
+                        <ul class="space-y-4 list-disc list-inside text-gray-700">
+                            <li>AMR is estimated to cause over **1.27 million** deaths annually worldwide, directly attributable to drug-resistant bacterial infections.</li>
+                            <li>The economic burden involves prolonged hospital stays, higher medical costs, and reduced productivity.</li>
+                            <li>A failure to act could result in 10 million deaths annually by 2050.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <img src="https://placehold.co/400x250/1e3a8a/ffffff?text=Global+AMR+Mortality+Heatmap" alt="Global Mortality Map Placeholder" class="rounded-lg w-full h-auto object-cover">
+                        <p class="text-sm text-gray-500 mt-2">Source: CDC/WHO Data Visualization (Placeholder)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. Causes & Drivers (Human Misuse) -->
+            <section id="human-drivers" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">5. Causes & Drivers (Human Misuse)</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> Focus on areas where pharmacists have direct influence, like patient education and dispensing practices.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div class="p-4 rounded-xl bg-red-50 hover:bg-red-100 transition">
+                        <span class="text-4xl text-red-600">💊</span>
+                        <p class="font-semibold mt-2">Over-prescription</p>
+                        <p class="text-base text-gray-600">Using antibiotics for viral infections (e.g., common cold).</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-yellow-50 hover:bg-yellow-100 transition">
+                        <span class="text-4xl text-yellow-600">❌</span>
+                        <p class="font-semibold mt-2">Patient Non-adherence</p>
+                        <p class="text-base text-gray-600">Stopping medication early, leading to survival of stronger organisms.</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 transition">
+                        <span class="text-4xl text-indigo-600">⚕️</span>
+                        <p class="font-semibold mt-2">Poor Infection Control</p>
+                        <p class="text-base text-gray-600">Facilitating spread in hospitals (e.g., lack of hand hygiene).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. Causes & Drivers (Veterinary & Environmental - One Health) -->
+            <section id="one-health" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">6. Causes & Drivers (One Health Approach)</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> Introduce the 'One Health' concept, emphasizing that human, animal, and environmental health are intrinsically linked in the fight against AMR.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="mt-0 mb-2">Veterinary & Agriculture</h3>
+                        <ul class="space-y-3 list-disc list-inside pl-6 text-gray-700">
+                            <li>Use of antibiotics as growth promoters in livestock.</li>
+                            <li>Mass treatment of animals, leading to resistant organisms in the food chain.</li>
+                        </ul>
+                        <h3 class="mt-6 mb-2">Environmental Contamination</h3>
+                        <ul class="space-y-3 list-disc list-inside pl-6 text-gray-700">
+                            <li>Discharge of untreated wastewater from manufacturing sites or healthcare facilities.</li>
+                            <li>Antibiotics in soil and water create resistance "hotspots."</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <img src="https://placehold.co/400x250/a5b4fc/1e3a8a?text=One+Health+Infographic" alt="One Health Infographic Placeholder" class="rounded-lg w-full h-auto object-cover">
+                        <p class="text-sm text-gray-500 mt-2">One Health: Human, Animal, and Environment Link (Placeholder)</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. Microbiological Drivers -->
+            <section id="micro-drivers" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">7. Microbiological Drivers</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> Explain the key mechanisms for bacteria to gain resistance genes: vertical (mutations) and horizontal (gene transfer).</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="p-4 border rounded-xl">
+                        <h4 class="font-semibold text-accent">Mutation (Vertical Transfer)</h4>
+                        <p class="text-base">Random changes in the bacterial genome passed from parent to daughter cells.</p>
+                    </div>
+                    <div class="p-4 border rounded-xl">
+                        <h4 class="font-semibold text-accent">Selective Pressure</h4>
+                        <p class="text-base">Antibiotics kill susceptible bacteria, allowing resistant strains to multiply.</p>
+                    </div>
+                    <div class="p-4 border rounded-xl">
+                        <h4 class="font-semibold text-accent">Horizontal Gene Transfer (HGT)</h4>
+                        <p class="text-base">Rapid sharing of resistance genes between different bacteria via plasmids (conjugation), phages (transduction), or free DNA (transformation).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. Mechanisms of Resistance (Overview) -->
+            <section id="mechanisms" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">8. Mechanisms of Resistance (Overview)</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> Use a high-level visual to introduce the five key strategies bacteria use to survive antibiotics.</p>
+                </div>
+                <img src="https://placehold.co/800x200/dbeafe/1e3a8a?text=Diagram:+5+Core+Mechanisms+of+Resistance" alt="5 Mechanisms Diagram Placeholder" class="rounded-lg w-full h-auto object-cover mb-4">
+                <p>All bacterial resistance mechanisms fall into one of five categories, affecting how the drug interacts with the microbe:</p>
+            </section>
+
+            <!-- 9-13. Mechanisms of Resistance Detailed (Accordion structure) -->
+            <section id="mechanisms-detailed" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">9-13. Mechanisms of Resistance (Detailed)</h2>
+                <div class="accordion space-y-4">
+
+                    <!-- Mechanism 1 -->
+                    <div class="border rounded-lg overflow-hidden">
+                        <button class="accordion-header w-full flex justify-between items-center p-4 bg-gray-50 hover:bg-gray-100 font-semibold text-left text-xl text-accent" data-target="mech-1">
+                            <span class="flex items-center"><span class="text-2xl mr-2">🔪</span> 1. Enzymatic Inactivation</span>
+                            <span class="accordion-icon transition-transform transform rotate-0">+</span>
+                        </button>
+                        <div id="mech-1" class="accordion-content hidden p-4 bg-white text-gray-700">
+                            <p class="mb-3">The bacteria produces an enzyme that chemically modifies or destroys the antibiotic molecule before it can reach its target.</p>
+                            <ul class="list-disc list-inside pl-6 text-base">
+                                <li><strong>Example:</strong> <span class="tooltip-container">$\beta$-Lactamases<span class="tooltip-text">A group of enzymes that cleave the $\beta$-lactam ring, inactivating penicillins, cephalosporins, and carbapenems.</span></span> (e.g., TEM, SHV, KPC, NDM).</li>
+                                <li><strong>Clinical Impact:</strong> Resistance to Penicillins, Cephalosporins, and Carbapenems.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Mechanism 2 -->
+                    <div class="border rounded-lg overflow-hidden">
+                        <button class="accordion-header w-full flex justify-between items-center p-4 bg-gray-50 hover:bg-gray-100 font-semibold text-left text-xl text-accent" data-target="mech-2">
+                            <span class="flex items-center"><span class="text-2xl mr-2">🏗️</span> 2. Altered Target Site</span>
+                            <span class="accordion-icon transition-transform transform rotate-0">+</span>
+                        </button>
+                        <div id="mech-2" class="accordion-content hidden p-4 bg-white text-gray-700">
+                            <p class="mb-3">The antibiotic's binding site on the bacteria is modified, reducing its affinity for the drug.</p>
+                            <ul class="list-disc list-inside pl-6 text-base">
+                                <li><strong>Example:</strong> Modification of PBP (Penicillin-Binding Protein) by <em><span class="tooltip-container">mecA<span class="tooltip-text">Gene encoding the altered PBP2a, conferring resistance to almost all $\beta$-lactams.</span></span></em> gene in MRSA.</li>
+                                <li><strong>Clinical Impact:</strong> Resistance to Methicillin, Vancomycin (VISA/VRSA), Macrolides (altered ribosome).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Mechanism 3 -->
+                    <div class="border rounded-lg overflow-hidden">
+                        <button class="accordion-header w-full flex justify-between items-center p-4 bg-gray-50 hover:bg-gray-100 font-semibold text-left text-xl text-accent" data-target="mech-3">
+                            <span class="flex items-center"><span class="text-2xl mr-2">🚪</span> 3. Efflux Pumps</span>
+                            <span class="accordion-icon transition-transform transform rotate-0">+</span>
+                        </button>
+                        <div id="mech-3" class="accordion-content hidden p-4 bg-white text-gray-700">
+                            <p class="mb-3">Transmembrane proteins that actively pump the antibiotic out of the bacterial cell, preventing it from reaching a bactericidal concentration.</p>
+                            <ul class="list-disc list-inside pl-6 text-base">
+                                <li><strong>Mechanism:</strong> Non-specific pumps (e.g., AcrAB-TolC in Gram-negatives) can efflux multiple drug classes (Multi-drug Resistance, MDR).</li>
+                                <li><strong>Clinical Impact:</strong> Resistance to Tetracyclines, Fluoroquinolones, and Macrolides, especially in <em>Pseudomonas</em> and <em>E. coli</em>.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Mechanism 4 -->
+                    <div class="border rounded-lg overflow-hidden">
+                        <button class="accordion-header w-full flex justify-between items-center p-4 bg-gray-50 hover:bg-gray-100 font-semibold text-left text-xl text-accent" data-target="mech-4">
+                            <span class="flex items-center"><span class="text-2xl mr-2">🧱</span> 4. Reduced Permeability</span>
+                            <span class="accordion-icon transition-transform transform rotate-0">+</span>
+                        </button>
+                        <div id="mech-4" class="accordion-content hidden p-4 bg-white text-gray-700">
+                            <p class="mb-3">Gram-negative bacteria can reduce the number or size of outer membrane porins, limiting the drug's entry into the periplasmic space.</p>
+                            <ul class="list-disc list-inside pl-6 text-base">
+                                <li><strong>Clinical Relevance:</strong> A key mechanism of resistance against Carbapenems in <em>Pseudomonas aeruginosa</em> and <em>Acinetobacter baumannii</em>.</li>
+                                <li><strong>Pharmacist Note:</strong> Often works synergistically with Efflux Pumps.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Mechanism 5 -->
+                    <div class="border rounded-lg overflow-hidden">
+                        <button class="accordion-header w-full flex justify-between items-center p-4 bg-gray-50 hover:bg-gray-100 font-semibold text-left text-xl text-accent" data-target="mech-5">
+                            <span class="flex items-center"><span class="text-2xl mr-2">🛡️</span> 5. Biofilm Formation</span>
+                            <span class="accordion-icon transition-transform transform rotate-0">+</span>
+                        </button>
+                        <div id="mech-5" class="accordion-content hidden p-4 bg-white text-gray-700">
+                            <p class="mb-3">Bacteria form protective, polysaccharide-rich communities (biofilms) on surfaces (e.g., catheters, heart valves), which act as a physical barrier and decrease drug penetration.</p>
+                            <ul class="list-disc list-inside pl-6 text-base">
+                                <li><strong>Clinical Relevance:</strong> Common in chronic infections like cystic fibrosis (<em>P. aeruginosa</em>) and device-related infections (<em>S. epidermidis</em>).</li>
+                                <li><strong>Therapeutic Challenge:</strong> Biofilm bacteria can be up to 1,000 times more resistant than planktonic bacteria.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 14. Clinically Important Resistant Pathogens -->
+            <section id="pathogens" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">14. Clinically Important Resistant Pathogens</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> Highlight the WHO Critical Priority list, which guides R&D efforts. Focus on Gram-negatives.</p>
+                </div>
+                <h3 class="mt-4 mb-4">WHO Priority Pathogens List for R&D (2017)</h3>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 border border-gray-300 rounded-lg">
+                        <thead class="bg-blue-50">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-sm font-medium text-gray-800 uppercase tracking-wider">Priority</th>
+                                <th class="px-6 py-3 text-left text-sm font-medium text-gray-800 uppercase tracking-wider">Pathogen & Resistance</th>
+                                <th class="px-6 py-3 text-left text-sm font-medium text-gray-800 uppercase tracking-wider">Clinical Relevance</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-bold text-red-700">Critical (Priority 1)</td>
+                                <td class="px-6 py-4 whitespace-nowrap">Carbapenem-resistant <em>Acinetobacter baumannii, Pseudomonas aeruginosa, Enterobacteriaceae</em> (CRE/CPE)</td>
+                                <td class="px-6 py-4">High mortality, few treatment options (e.g., Polymyxins, novel $\beta$-lactamase inhibitors).</td>
+                            </tr>
+                            <tr>
+                                <td class="px-6 py-4 whitespace-nowrap font-semibold text-yellow-700">High (Priority 2)</td>
+                                <td class="px-6 py-4 whitespace-nowrap">Vancomycin-resistant <em>Enterococcus faecium</em> (VRE), Methicillin-resistant <em>Staphylococcus aureus</em> (MRSA), Fluoroquinolone-resistant <em>Salmonella</em></td>
+                                <td class="px-6 py-4">Common healthcare-associated infections (HAIs) and community threats.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 15. Antimicrobial Stewardship Overview -->
+            <section id="stewardship" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">15. Antimicrobial Stewardship Overview</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> Define AMS as an organizational effort to optimize antimicrobial use, emphasizing that it's about *right* drug, *right* dose, *right* duration.</p>
+                </div>
+                <h3 class="mt-4 mb-2">Core Elements of AMS (CDC)</h3>
+                <ol class="space-y-3 list-decimal list-inside pl-6 text-gray-700">
+                    <li>**Leadership Commitment:** Dedication from facility leadership to support stewardship activities.</li>
+                    <li>**Accountability:** Appointing a single leader responsible for AMS outcomes (often a physician).</li>
+                    <li>**Drug Expertise:** Appointing a pharmacist leader to guide implementation and monitoring.</li>
+                    <li>**Action:** Implementing interventions (e.g., dose optimization, IV $\rightarrow$ PO switches).</li>
+                    <li>**Tracking & Reporting:** Monitoring prescribing, resistance rates, and interventions.</li>
+                    <li>**Education:** Educating prescribers, nurses, and patients about appropriate use.</li>
+                </ol>
+            </section>
+
+            <!-- 16. Pharmacist’s Role in AMS -->
+            <section id="pharmacist-role" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">16. Pharmacist’s Role in AMS</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> This is the core application section for the audience. Use specific examples of pharmacist-led interventions.</p>
+                </div>
+                <h3 class="mt-4 mb-2">Key Interventions</h3>
+                <ul class="space-y-4 list-disc list-inside pl-6 text-gray-700">
+                    <li><span class="font-semibold text-accent">Dose Optimization:</span> Applying PK/PD principles to ensure adequate drug exposure (e.g., extended infusions for $\beta$-lactams).</li>
+                    <li><span class="font-semibold text-accent">IV $\rightarrow$ PO Switch:</span> Facilitating early transition to oral therapy for appropriate patients to reduce costs and complications.</li>
+                    <li><span class="font-semibold text-accent">Therapeutic Drug Monitoring (TDM):</span> Monitoring drugs with narrow therapeutic indices (e.g., Vancomycin, Aminoglycosides) to balance efficacy and toxicity.</li>
+                    <li><span class="font-semibold text-accent">De-escalation:</span> Switching from broad-spectrum empirical therapy to targeted definitive therapy once culture results are available.</li>
+                    <li><span class="font-semibold text-accent">Pre-authorization/Restriction:</span> Reviewing and approving restricted agents (e.g., Carbapenems) before dispensing.</li>
+                </ul>
+            </section>
+
+            <!-- 17. MIC, Breakpoints & PK/PD -->
+            <section id="mic-pkpd" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">17. MIC, Breakpoints & PK/PD</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> This requires clinical judgment. Pharmacists must understand that S/I/R categorization is based on PK/PD models, not just the MIC number.</p>
+                </div>
+                <h3 class="mt-4 mb-2">Key Definitions</h3>
+                <dl class="space-y-3 pl-4 text-gray-700">
+                    <dt class="font-semibold text-accent">MIC (Minimum Inhibitory Concentration):</dt>
+                    <dd class="ml-4 text-base">The lowest concentration of an antimicrobial that prevents visible growth of the organism after 18-24 hours of incubation.</dd>
+                    <dt class="font-semibold text-accent">Breakpoint (Clinical):</dt>
+                    <dd class="ml-4 text-base">The concentration used to define an isolate as Susceptible (S), Intermediate (I), or Resistant (R) based on achievable drug levels in the patient.</dd>
+                </dl>
+                <h3 class="mt-8 mb-2">Pharmacokinetic/Pharmacodynamic (PK/PD) Principles</h3>
+                <div class="grid md:grid-cols-3 gap-6 text-center text-sm">
+                    <div class="p-4 bg-green-50 rounded-lg border-2 border-green-200">
+                        <p class="font-bold text-green-700 text-xl">Time-Dependent (T>MIC)</p>
+                        <p class="mt-1 text-base">Efficacy correlates with the time the drug concentration remains above the MIC.</p>
+                        <p class="mt-1 font-semibold text-green-800">Example: $\beta$-lactams</p>
+                    </div>
+                    <div class="p-4 bg-purple-50 rounded-lg border-2 border-purple-200">
+                        <p class="font-bold text-purple-700 text-xl">Concentration-Dependent (Cmax/MIC)</p>
+                        <p class="mt-1 text-base">Efficacy correlates with the peak concentration achieved relative to the MIC.</p>
+                        <p class="mt-1 font-semibold text-purple-800">Example: Aminoglycosides</p>
+                    </div>
+                    <div class="p-4 bg-orange-50 rounded-lg border-2 border-orange-200">
+                        <p class="font-bold text-orange-700 text-xl">AUC/MIC Dependent</p>
+                        <p class="mt-1 text-base">Efficacy correlates with the total drug exposure over time relative to the MIC.</p>
+                        <p class="mt-1 font-semibold text-orange-800">Example: Vancomycin, Fluoroquinolones</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 18. Hospital Antibiogram -->
+            <section id="antibiogram" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">18. Hospital Antibiogram</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> An antibiogram is a critical local tool for guiding empirical therapy. Stress the importance of annual publication and appropriate use.</p>
+                </div>
+                <p>The **Antibiogram** is a summary of local antimicrobial susceptibility data for selected pathogens collected over a defined period. Pharmacists use it to select the most appropriate empirical therapy before culture results are available.</p>
+                
+                <h3 class="mt-6 mb-2">Example Snippet (Collapsible Table)</h3>
+                <button class="accordion-header w-full flex justify-between items-center p-3 bg-blue-100 hover:bg-blue-200 font-semibold text-left text-lg text-accent rounded-t-lg" data-target="antibiogram-table">
+                    <span>Hospital Antibiogram Data (E. coli Isolates)</span>
+                    <span class="accordion-icon transition-transform transform rotate-0">+</span>
+                </button>
+                <div id="antibiogram-table" class="accordion-content hidden p-4 bg-white overflow-x-auto border-x border-b rounded-b-lg">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">Antibiotic</th>
+                                <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">Susceptible (%)</th>
+                                <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">Resistant (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200 text-sm">
+                            <tr><td class="px-3 py-2">Ceftriaxone</td><td class="px-3 py-2">82%</td><td class="px-3 py-2 text-red-600">18% (Potential ESBL)</td></tr>
+                            <tr><td class="px-3 py-2">Ciprofloxacin</td><td class="px-3 py-2">65%</td><td class="px-3 py-2 text-red-600">35%</td></tr>
+                            <tr><td class="px-3 py-2">Amikacin</td><td class="px-3 py-2">98%</td><td class="px-3 py-2 text-green-600">2%</td></tr>
+                            <tr><td class="px-3 py-2">Meropenem</td><td class="px-3 py-2">99%</td><td class="px-3 py-2 text-green-600">1%</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 19. Clinical Case Studies (with LLM Generator) -->
+            <section id="case-studies" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">19. Clinical Case Studies (3 Examples)</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> Present these cases as interactive discussion points, focusing on the rationale for drug, dose, and duration changes.</p>
+                </div>
+                <div class="space-y-4">
+                    <!-- Case 1 -->
+                    <div class="border rounded-lg overflow-hidden">
+                        <button class="accordion-header w-full flex justify-between items-center p-4 bg-blue-50 hover:bg-blue-100 font-semibold text-left text-xl text-accent" data-target="case-1">
+                            <span class="flex items-center"><span class="text-2xl mr-2">👨‍🦳</span> Case 1: ESBL-UTI De-escalation</span>
+                            <span class="accordion-icon transition-transform transform rotate-0">+</span>
+                        </button>
+                        <div id="case-1" class="accordion-content hidden p-4 bg-white text-gray-700">
+                            <p class="mb-3 font-semibold">Scenario:</p>
+                            <p class="text-base">An 80-year-old male admitted with urosepsis. Empiric therapy started with Meropenem. Culture returns confirming <em>E. coli</em> ESBL producer, susceptible only to Meropenem, Amikacin, and Nitrofurantoin (urine only).</p>
+                            <p class="mb-3 font-semibold mt-4">Pharmacist Action:</p>
+                            <p class="text-base">Recommend de-escalation from Meropenem to <span class="font-bold">Oral Ertapenem</span> (if IV is clinically necessary/available) or $\rightarrow$ IV Ciprofloxacin (if local susceptibility is >90%) if the isolate was susceptible, OR switch to a different targeted agent if Cipro is resistant and the source is non-urine (e.g. Cefepime + $\beta$-lactamase inhibitor combo if available and patient is stable). **TDM consideration**.</p>
+                        </div>
+                    </div>
+                    <!-- Case 2 -->
+                    <div class="border rounded-lg overflow-hidden">
+                        <button class="accordion-header w-full flex justify-between items-center p-4 bg-blue-50 hover:bg-blue-100 font-semibold text-left text-xl text-accent" data-target="case-2">
+                            <span class="flex items-center"><span class="text-2xl mr-2">👧</span> Case 2: MRSA Pneumonia Dosing</span>
+                            <span class="accordion-icon transition-transform transform rotate-0">+</span>
+                        </button>
+                        <div id="case-2" class="accordion-content hidden p-4 bg-white text-gray-700">
+                            <p class="mb-3 font-semibold">Scenario:</p>
+                            <p class="text-base">35-year-old with ventilator-associated pneumonia (VAP) due to MRSA. Initial Vancomycin started at $15 \text{mg/kg}$ IV Q12H. First trough level returns at $8 \text{mg/L}$.</p>
+                            <p class="mb-3 font-semibold mt-4">Pharmacist Action:</p>
+                            <p class="text-base">Apply TDM principles. The target trough for VAP is $15\text{-}20 \text{mg/L}$ to achieve the optimal $\text{AUC}/\text{MIC}$ ratio. <span class="font-bold">Increase the Vancomycin dose</span> and check a repeat level until the therapeutic goal is met.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LLM Clinical Scenario Generator Feature -->
+                <div class="mt-10 p-6 bg-indigo-50 rounded-xl border-2 border-indigo-200">
+                    <h3 class="text-indigo-800 mb-4 flex items-center">
+                        <span class="text-2xl mr-2">✨</span> Clinical Scenario Generator
+                    </h3>
+                    <p class="text-base text-gray-700 mb-4">Generate a unique clinical case focused on a specific resistance mechanism for practice:</p>
+                    
+                    <div class="grid md:grid-cols-2 gap-4 mb-4">
+                        <select id="pathogen-select" class="p-3 border rounded-lg text-base">
+                            <option value="">Select Pathogen...</option>
+                            <option value="MRSA">MRSA (Methicillin-resistant Staphylococcus aureus)</option>
+                            <option value="CRE">CRE (Carbapenem-resistant Enterobacteriaceae)</option>
+                            <option value="VRE">VRE (Vancomycin-resistant Enterococcus)</option>
+                            <option value="Pseudomonas aeruginosa">Pseudomonas aeruginosa (Multi-drug Resistant)</option>
+                        </select>
+                        <select id="mechanism-select" class="p-3 border rounded-lg text-base">
+                            <option value="">Select Mechanism Focus...</option>
+                            <option value="Altered Target Site (PBP2a)">Altered Target Site (PBP2a)</option>
+                            <option value="Efflux Pump Overexpression">Efflux Pump Overexpression</option>
+                            <option value="$\beta$-Lactamase Production (e.g., KPC)">$\beta$-Lactamase Production (e.g., KPC)</option>
+                        </select>
+                    </div>
+
+                    <button id="generate-case-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition duration-300 disabled:opacity-50 text-lg">
+                        Generate New Case ✨
+                    </button>
+
+                    <div id="case-output" class="mt-6 p-4 bg-white rounded-lg border border-gray-300 hidden">
+                        <h4 class="font-bold text-lg text-accent mb-2">Generated Scenario:</h4>
+                        <div id="case-text" class="text-base text-gray-800 whitespace-pre-wrap"></div>
+                        <p id="case-loading" class="text-base text-gray-500 hidden mt-2">Generating scenario... please wait.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 20. Global Solutions & AWaRe Classification (with LLM Rationale) -->
+            <section id="global-solutions" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">20. Global Solutions & AWaRe Classification</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> Conclude the practical section by framing local efforts within the global context (WHO's AWaRe).</p>
+                </div>
+                <h3 class="mt-4 mb-2">WHO AWaRe Classification (2019)</h3>
+                <p>The WHO AWaRe classification aims to categorize antibiotics to improve appropriate use and monitoring:</p>
+                
+                <div class="grid md:grid-cols-3 gap-6 text-base text-gray-700 mt-4">
+                    <div class="p-4 bg-green-50 rounded-lg border-2 border-green-200">
+                        <span class="font-semibold text-green-700 text-xl block mb-1">Access</span>
+                        <p>(e.g., Amoxicillin). Should be widely available, affordable, and quality-assured.</p>
+                        <button data-antibiotic="Amoxicillin" data-category="Access" class="llm-rationale-btn mt-2 bg-green-700 hover:bg-green-800 text-white text-sm font-semibold py-1 px-3 rounded transition duration-300">
+                            Get Rationale ✨
+                        </button>
+                    </div>
+                    <div class="p-4 bg-yellow-50 rounded-lg border-2 border-yellow-200">
+                        <span class="font-semibold text-yellow-700 text-xl block mb-1">Watch</span>
+                        <p>(e.g., Ciprofloxacin, Carbapenems). Higher resistance potential; use only for specific, limited indications.</p>
+                        <button data-antibiotic="Ciprofloxacin" data-category="Watch" class="llm-rationale-btn mt-2 bg-yellow-700 hover:bg-yellow-800 text-white text-sm font-semibold py-1 px-3 rounded transition duration-300">
+                            Get Rationale ✨
+                        </button>
+                    </div>
+                    <div class="p-4 bg-red-50 rounded-lg border-2 border-red-200">
+                        <span class="font-semibold text-red-700 text-xl block mb-1">Reserve</span>
+                        <p>(e.g., Polymyxins). Last-resort options for multi-drug resistant infections.</p>
+                        <button data-antibiotic="Polymyxin" data-category="Reserve" class="llm-rationale-btn mt-2 bg-red-700 hover:bg-red-800 text-white text-sm font-semibold py-1 px-3 rounded transition duration-300">
+                            Get Rationale ✨
+                        </button>
+                    </div>
+                </div>
+
+                <!-- AWaRe Rationale Output -->
+                <div id="rationale-output-container" class="mt-8 p-6 bg-white rounded-xl border border-blue-200 hidden">
+                    <h4 class="font-bold text-lg text-accent mb-2">AWaRe Rationale for <span id="rationale-drug-name" class="text-blue-600">...</span> (<span id="rationale-category-name">...</span>)</h4>
+                    <div id="rationale-text" class="text-base text-gray-800 whitespace-pre-wrap"></div>
+                    <p id="rationale-loading" class="text-base text-gray-500 hidden mt-2">Searching WHO guidelines for rationale... please wait.</p>
+                    <div id="rationale-sources" class="text-xs text-gray-500 mt-4"></div>
+                </div>
+
+            </section>
+
+            <!-- 21. Key Takeaways -->
+            <section id="key-takeaways" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">21. Key Takeaways</h2>
+                <div class="section-note p-4 mb-6 rounded-lg text-lg italic">
+                    <p><strong>Speaker Note:</strong> A final, punchy summary of the most critical points from the lecture.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="p-4 bg-blue-50 rounded-lg text-center font-semibold text-accent">AMR is a global public health crisis.</div>
+                    <div class="p-4 bg-blue-50 rounded-lg text-center font-semibold text-accent">5 mechanisms: Inactivation, Target Alteration, Efflux, Permeability, Biofilms.</div>
+                    <div class="p-4 bg-blue-50 rounded-lg text-center font-semibold text-accent">Pharmacists drive dose optimization and de-escalation.</div>
+                    <div class="p-4 bg-blue-50 rounded-lg text-center font-semibold text-accent">AWaRe promotes judicious use.</div>
+                    <div class="p-4 bg-blue-50 rounded-lg text-center font-semibold text-accent">PK/PD (T>MIC, Cmax/MIC) dictates dosing strategy.</div>
+                    <div class="p-4 bg-blue-50 rounded-lg text-center font-semibold text-accent">Local Antibiograms guide empiric therapy.</div>
+                </div>
+            </section>
+
+            <!-- 22. References -->
+            <section id="references" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">22. References</h2>
+                <p class="text-sm italic">Evidence-based content derived from leading global health and professional organizations:</p>
+                <ul class="list-disc list-inside pl-6 text-base space-y-2 mt-4 text-gray-700">
+                    <li>World Health Organization (WHO) Global Antimicrobial Resistance and Use Surveillance System (GLASS).</li>
+                    <li>Centers for Disease Control and Prevention (CDC) Antibiotic Resistance Threats Report.</li>
+                    <li>Infectious Diseases Society of America (IDSA) Treatment Guidelines.</li>
+                    <li>European Centre for Disease Prevention and Control (ECDC).</li>
+                    <li>Clinical and Laboratory Standards Institute (CLSI) Performance Standards for Antimicrobial Susceptibility Testing.</li>
+                    <li>European Committee on Antimicrobial Susceptibility Testing (EUCAST) Breakpoint Tables.</li>
+                </ul>
+            </section>
+
+            <!-- 23. Glossary of Terms -->
+            <section id="glossary" class="professional-card bg-white p-8 md:p-12 rounded-xl">
+                <h2 class="mb-6 border-b-2 pb-2">23. Glossary of Terms (Interactive)</h2>
+                <div class="grid md:grid-cols-2 gap-6 text-base text-gray-700">
+                    <div>
+                        <p><span class="font-semibold text-accent">ESBL:</span> Extended-Spectrum $\beta$-Lactamase. Enzymes that mediate resistance to penicillins and first-, second-, and third-generation cephalosporins.</p>
+                        <p class="mt-2"><span class="font-semibold text-accent">CRE:</span> Carbapenem-Resistant Enterobacteriaceae. Gram-negative bacteria that are resistant to carbapenem antibiotics.</p>
+                        <p class="mt-2"><span class="font-semibold text-accent">MDR:</span> Multi-Drug Resistance. Non-susceptibility to at least one agent in three or more antimicrobial categories.</p>
+                    </div>
+                    <div>
+                        <p><span class="font-semibold text-accent">PBP:</span> Penicillin-Binding Protein. Bacterial enzymes involved in cell wall synthesis; target for $\beta$-lactam antibiotics.</p>
+                        <p class="mt-2"><span class="font-semibold text-accent">HGT:</span> Horizontal Gene Transfer. Non-sexual passing of genetic material between bacteria (e.g., conjugation).</p>
+                        <p class="mt-2"><span class="font-semibold text-accent">TDM:</span> Therapeutic Drug Monitoring. Measuring drug concentrations in the blood to optimize dosing.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 24. Contact / Footer -->
+            <footer id="contact" class="mt-12 bg-gray-800 text-white p-8 md:p-12 rounded-xl">
+                <h3 class="text-white mb-4 border-b border-gray-600 pb-2">24. Contact & Author</h3>
+                <div class="md:flex justify-between items-center text-lg">
+                    <div>
+                        <p class="font-semibold">Presented by:</p>
+                        <p class="text-2xl font-bold text-blue-300">Dr. Ahmed Tokhy, PharmD</p>
+                        <p class="text-sm text-gray-400 mt-2">Specializing in Infectious Diseases & Antimicrobial Stewardship</p>
+                    </div>
+                    <div class="mt-6 md:mt-0 space-x-6 text-xl">
+                        <a href="#" class="hover:text-blue-400 transition">Email</a>
+                        <a href="#" class="hover:text-blue-400 transition">LinkedIn</a>
+                        <a href="#" class="hover:text-blue-400 transition">Twitter</a>
+                    </div>
+                </div>
+                <p class="text-center text-sm text-gray-400 mt-8">© 2025 AMR Clinical Education Module. All rights reserved.</p>
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script>
+        // Placeholder for the Canvas-provided API Key
+        const apiKey = ""; 
+        const GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent";
+
+        /**
+         * Generic function to call the Gemini API with exponential backoff.
+         * @param {object} payload - The API request payload.
+         * @param {boolean} useGrounding - Whether to include Google Search grounding.
+         * @returns {Promise<object>} The API response result object.
+         */
+        async function callGeminiApi(payload, useGrounding = false) {
+            const maxRetries = 5;
+            let currentDelay = 1000; // 1 second
+
+            if (useGrounding) {
+                // Add Google Search tool for grounded responses
+                payload.tools = [{ "google_search": {} }];
+            }
+
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(`${GEMINI_API_URL}?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.ok) {
+                        const result = await response.json();
+                        return result;
+                    } else if (response.status === 429 && i < maxRetries - 1) {
+                        // Rate limit error (429) - wait and retry
+                        await new Promise(resolve => setTimeout(resolve, currentDelay));
+                        currentDelay *= 2; // Exponential backoff
+                        continue;
+                    } else {
+                        // Other HTTP error
+                        const errorBody = await response.text();
+                        throw new Error(`API call failed with status ${response.status}: ${errorBody}`);
+                    }
+                } catch (error) {
+                    if (i === maxRetries - 1) {
+                        throw new Error(`Gemini API call failed after ${maxRetries} attempts: ${error.message}`);
+                    }
+                    await new Promise(resolve => setTimeout(resolve, currentDelay));
+                    currentDelay *= 2;
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- UI Setup & Handlers ---
+
+            // Smooth Scrolling and Accordion Logic (from original file)
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const targetId = header.getAttribute('data-target');
+                    const content = document.getElementById(targetId);
+                    const icon = header.querySelector('.accordion-icon');
+
+                    // Close all other open accordions
+                    document.querySelectorAll('.accordion-content').forEach(otherContent => {
+                        if (otherContent.id !== targetId && !otherContent.classList.contains('hidden')) {
+                            otherContent.classList.add('hidden');
+                            const otherHeader = document.querySelector(`[data-target="${otherContent.id}"]`);
+                            if (otherHeader) {
+                                otherHeader.querySelector('.accordion-icon').textContent = '+';
+                                otherHeader.querySelector('.accordion-icon').classList.remove('rotate-180');
+                            }
+                        }
+                    });
+
+                    // Toggle the clicked accordion
+                    content.classList.toggle('hidden');
+                    if (content.classList.contains('hidden')) {
+                        icon.textContent = '+';
+                        icon.classList.remove('rotate-180');
+                    } else {
+                        icon.textContent = '-';
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+
+            // --- GEMINI API Feature 1: Clinical Scenario Generator ---
+            const generateCaseBtn = document.getElementById('generate-case-btn');
+            const pathogenSelect = document.getElementById('pathogen-select');
+            const mechanismSelect = document.getElementById('mechanism-select');
+            const caseOutputDiv = document.getElementById('case-output');
+            const caseTextDiv = document.getElementById('case-text');
+            const caseLoadingText = document.getElementById('case-loading');
+
+            generateCaseBtn.addEventListener('click', async () => {
+                const pathogen = pathogenSelect.value;
+                const mechanism = mechanismSelect.value;
+
+                if (!pathogen || !mechanism) {
+                    caseTextDiv.textContent = 'Please select both a Pathogen and a Resistance Mechanism.';
+                    caseOutputDiv.classList.remove('hidden');
+                    return;
+                }
+
+                const userQuery = `Create a realistic clinical case study for a pharmacist focused on a patient infected with ${pathogen} exhibiting ${mechanism}. The case must include: 
+                                   1. Patient demographics (age, comorbidities). 
+                                   2. Infection site (e.g., bloodstream, pneumonia).
+                                   3. Initial empiric therapy. 
+                                   4. The critical lab result (e.g., culture or MIC value) that reveals the resistance.
+                                   5. A challenging question for the pharmacist (e.g., "What is the appropriate definitive therapy and dose modification?"). 
+                                   Format the response as a single, coherent text block, using professional medical terminology.`;
+                
+                const systemPrompt = "You are a senior infectious disease pharmacist. Your goal is to generate challenging and realistic clinical case studies for pharmacists to test their antimicrobial stewardship knowledge. Do not include a title or introduction. Just provide the case text.";
+                
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+
+                // UI feedback
+                generateCaseBtn.disabled = true;
+                caseOutputDiv.classList.remove('hidden');
+                caseTextDiv.textContent = '';
+                caseLoadingText.classList.remove('hidden');
+
+                try {
+                    const result = await callGeminiApi(payload, false);
+                    const generatedText = result.candidates?.[0]?.content?.parts?.[0]?.text || "Error generating case. Please try again.";
+                    
+                    caseTextDiv.textContent = generatedText;
+
+                } catch (error) {
+                    console.error("Clinical Scenario Generation Error:", error);
+                    caseTextDiv.textContent = "Failed to generate case study due to an API error. Please check the console for details.";
+                } finally {
+                    caseLoadingText.classList.add('hidden');
+                    generateCaseBtn.disabled = false;
+                }
+            });
+
+
+            // --- GEMINI API Feature 2: AWaRe Classification Rationale ---
+            const rationaleBtns = document.querySelectorAll('.llm-rationale-btn');
+            const rationaleOutputContainer = document.getElementById('rationale-output-container');
+            const rationaleDrugName = document.getElementById('rationale-drug-name');
+            const rationaleCategoryName = document.getElementById('rationale-category-name');
+            const rationaleTextDiv = document.getElementById('rationale-text');
+            const rationaleLoadingText = document.getElementById('rationale-loading');
+            const rationaleSourcesDiv = document.getElementById('rationale-sources');
+
+            rationaleBtns.forEach(button => {
+                button.addEventListener('click', async (e) => {
+                    const antibiotic = e.currentTarget.getAttribute('data-antibiotic');
+                    const category = e.currentTarget.getAttribute('data-category');
+
+                    const userQuery = `Based on WHO guidelines, provide a concise, single-paragraph rationale for why the antibiotic "${antibiotic}" is placed in the "${category}" category of the AWaRe classification. Focus on resistance potential and usage recommendations.`;
+
+                    const systemPrompt = "You are a WHO infectious disease expert. Provide an objective, evidence-based rationale in a single paragraph. Do not include a title or introduction.";
+
+                    const payload = {
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] },
+                    };
+
+                    // UI feedback
+                    rationaleDrugName.textContent = antibiotic;
+                    rationaleCategoryName.textContent = category;
+                    rationaleOutputContainer.classList.remove('hidden');
+                    rationaleTextDiv.textContent = '';
+                    rationaleSourcesDiv.innerHTML = '';
+                    rationaleLoadingText.classList.remove('hidden');
+
+                    rationaleBtns.forEach(btn => btn.disabled = true);
+
+
+                    try {
+                        const result = await callGeminiApi(payload, true); // Use Grounding!
+                        const candidate = result.candidates?.[0];
+                        
+                        if (candidate && candidate.content?.parts?.[0]?.text) {
+                            rationaleTextDiv.textContent = candidate.content.parts[0].text;
+
+                            // Extract and display sources
+                            let sourcesHTML = '';
+                            const groundingMetadata = candidate.groundingMetadata;
+                            if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                                const sources = groundingMetadata.groundingAttributions
+                                    .map(attribution => ({
+                                        uri: attribution.web?.uri,
+                                        title: attribution.web?.title,
+                                    }))
+                                    .filter(source => source.uri && source.title);
+
+                                if (sources.length > 0) {
+                                    sourcesHTML = '<p class="font-semibold">Sources:</p>';
+                                    sources.forEach((source, index) => {
+                                        sourcesHTML += `<a href="${source.uri}" target="_blank" class="text-blue-600 hover:underline block truncate">${index + 1}. ${source.title}</a>`;
+                                    });
+                                }
+                            }
+                            rationaleSourcesDiv.innerHTML = sourcesHTML;
+
+                        } else {
+                            rationaleTextDiv.textContent = "Error: Could not retrieve rationale from the API.";
+                        }
+                    } catch (error) {
+                        console.error("Rationale Generation Error:", error);
+                        rationaleTextDiv.textContent = "Failed to retrieve rationale due to an API error. Please check the console for details.";
+                    } finally {
+                        rationaleLoadingText.classList.add('hidden');
+                        rationaleBtns.forEach(btn => btn.disabled = false);
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
